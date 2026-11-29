@@ -12,6 +12,8 @@ const bebas = Bebas_Neue({
   weight: "400",
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 // Skills Data with icon paths
 const skillCategories = [
   {
@@ -308,7 +310,7 @@ const TechIcon = ({
   return (
     <div className="relative w-8 h-8 sm:w-10 sm:h-10">
       <Image
-        src={icon}
+        src={`${basePath}${icon}`}
         alt={name}
         width={40}
         height={40}

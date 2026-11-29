@@ -14,6 +14,8 @@ const bebas = Bebas_Neue({
   weight: "400",
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Intro() {
   const aboutRef = useRef(null);
 
@@ -120,7 +122,7 @@ export default function Intro() {
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-[rgb(var(--glow)/0.2)] to-transparent z-10" />
                     <Image
-                      src="/myImages/img-2.jpeg"
+                      src={`${basePath}/myImages/img-2.jpeg`}
                       alt="Purushotham BM"
                       fill
                       className="object-cover"
@@ -151,7 +153,7 @@ export default function Intro() {
                 >
                   <div className="relative w-full h-full rounded-xl overflow-hidden border-2 border-[rgb(var(--border))] shadow-xl">
                     <Image
-                      src="/myImages/img-4.jpeg"
+                      src={`${basePath}/myImages/img-4.jpeg`}
                       alt="Purushotham BM - Portrait"
                       fill
                       className="object-cover"
@@ -182,7 +184,7 @@ export default function Intro() {
                   }}
                 >
                   <Image
-                    src="/myImages/img-3.jpeg"
+                    src={`${basePath}/myImages/img-3.jpeg`}
                     alt="Purushotham BM - Candid"
                     fill
                     className="object-cover"
