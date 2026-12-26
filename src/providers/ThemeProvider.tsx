@@ -10,8 +10,9 @@ export default function Providers({
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem={false}
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
     >
       {children}
     </ThemeProvider>

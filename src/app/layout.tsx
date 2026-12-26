@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://purushotham847.github.io/Portfolio/"),
   title: "Purushotham BM | Full Stack AI Engineer",
   description:
     "Portfolio of Purushotham BM — Full Stack AI Engineer building end-to-end AI applications with deep learning, LLMs, and modern full-stack engineering.",
@@ -33,12 +34,30 @@ export const metadata: Metadata = {
     "Next.js",
   ],
   authors: [{ name: "Purushotham BM" }],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Purushotham BM | Full Stack AI Engineer",
     description:
       "Full Stack AI Engineer building end-to-end AI applications with deep learning, LLMs, and production-grade full-stack systems.",
     type: "website",
+    url: "/",
+    siteName: "Purushotham BM",
+    locale: "en_US",
   },
+  twitter: {
+    card: "summary",
+    title: "Purushotham BM | Full Stack AI Engineer",
+    description:
+      "Full Stack AI Engineer building end-to-end AI applications with deep learning, LLMs, and production-grade full-stack systems.",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+  ],
 };
 
 export default function RootLayout({
@@ -52,11 +71,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <Providers>
-          {children}
-          </Providers>
-          </body>
+      <body className="min-h-full flex flex-col antialiased">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
